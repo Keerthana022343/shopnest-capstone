@@ -19,3 +19,19 @@ signing.key
 # Application secrets
 signing.key
 **/signing.key
+
+# Terraform execution plans
+**/tfplan
+**/tfplan-*
+**/*.tfplan
+
+# Terraform local state and variables
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfvars
+**/*.tfvars.json
+**/.terraform/
+
+# Signing key
+**/signing.key
+
