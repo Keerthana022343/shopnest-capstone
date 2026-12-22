@@ -87,14 +87,14 @@ jobs:
         id: login-ecr
         uses: aws-actions/amazon-ecr-login@v2
 
-      # 7. Build Docker image
+     # 7. Build Docker image
       - name: Build Docker image
         env:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
           ECR_REPOSITORY: cap01-1-shopnest
           IMAGE_TAG: ${{ github.sha }}
         run: |
-             docker buildx build \
+          docker buildx build \
             --platform linux/amd64 \
             --provenance=false \
             --sbom=false \
