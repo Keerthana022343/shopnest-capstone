@@ -94,9 +94,13 @@ jobs:
           ECR_REPOSITORY: cap01-1-shopnest
           IMAGE_TAG: ${{ github.sha }}
         run: |
-          docker build \
+             docker buildx build \
+            --platform linux/amd64 \
+            --provenance=false \
+            --sbom=false \
             --build-arg GIT_SHA="$IMAGE_TAG" \
-            -t "$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" .
+            -t "$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" \
+            --load .
 
       # 8. Push Docker image
       - name: Push image to ECR
